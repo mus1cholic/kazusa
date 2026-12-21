@@ -1,0 +1,6 @@
+interface:
+  display_name: "Contribute to Kazusa"
+  short_description: "Verify Kazusa changes locally and prepare fork PRs"
+  default_prompt:
+    "Use $kazusa-contribute to develop a Kazusa change and visually verify it on
+    the local server."
