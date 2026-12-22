@@ -3,7 +3,8 @@ name: kazusa-contribute
 description:
   Develop and verify Kazusa features for the mus1cholic/kazusa fork, including
   real local browser checks, visual review, comparison screenshots and staged
-  pull requests to f1yingbanana/kazusa. Use for contributor work on this fork.
+  pull requests to f1yingbanana/kazusa. Use for contributor work and for pulling
+  or syncing the latest Kazusa changes on this fork.
 ---
 
 # Contribute to Kazusa
@@ -12,6 +13,16 @@ description:
 complete.** Open the rendered views and inspect them yourself. A passing test, a
 mock, a DOM snapshot or an unopened screenshot leaves visual verification
 pending.
+
+## Sync with upstream
+
+For this fork, a request to pull the latest Kazusa changes includes syncing both
+local `main` and `mus1cholic/kazusa:main` unless the user specifies otherwise.
+Identify the remotes by URL and fetch both `main` branches. Fast-forward local
+`main` to `f1yingbanana/kazusa:main` and push that same upstream commit to the
+fork's `main`. Preserve local edits, saves, feature branches and `dev/skills`.
+If a branch has unique commits, report the divergence and avoid resetting or
+force-pushing it. Verify all three `main` branches point to the same commit.
 
 ## Prepare the change
 
