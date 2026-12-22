@@ -102,11 +102,32 @@ narrows the groups to Book Club. Favoriting Mina in a fresh profile shows her DM
 and Art Club. The script never loads a save. These sample records live on the
 development machine.
 
+## Review each PR
+
+Apply these checks from the
+[maintainer's review of PR #189](https://github.com/f1yingbanana/kazusa/pull/189#issuecomment-7920397273)
+when planning the change and again before opening or updating the PR.
+
+- **Check which versions must work together.** Kazusa ships the web app and
+  Gateway together. Use their shared contract and skip fallbacks for older
+  Gateways unless a supported deployment needs them. Keep recovery for real
+  failures. For example, verify that a failed request preserves available
+  results and that Retry restores the missing ones.
+- **Match tests to the suite.** Reserve `apps/web/e2e/` for tests against a
+  running world through the real app, proxy and Gateway. Put cases that need
+  simulated API responses in focused unit or integration tests. Use the local
+  world for visual verification even when those tests pass.
+- **Keep the project spec in sync.** When behavior changes, find the relevant
+  upstream spec and update it in the same PR. For UI changes, check
+  `.agents/skills/kazusa-client/references/ux.md`. A short line describing the
+  new behavior and default is often enough.
+
 ## Share only when requested
 
 - Review the staged diff and the complete branch comparison against upstream
-  `main`. Stage specific code and tests. Exclude fork skills, screenshots, local
-  tooling and world data. Push the feature branch to the fork when authorized.
+  `main`. Stage the relevant code, tests and project specs. Exclude fork-only
+  skills, screenshots, local tooling and world data. Push the feature branch to
+  the fork when authorized.
 - For a visual PR, show **Before** and **After** side by side using the same
   route, data, role, viewport, theme and crop. Review both images for private
   data and overlays. Label illustrative fixtures separately from live
